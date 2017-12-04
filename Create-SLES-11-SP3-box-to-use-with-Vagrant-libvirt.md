@@ -1,18 +1,18 @@
-## Create SLES 11 SP3 Virtual Machine
+### Create SLES 11 SP3 Virtual Machine Image
 1. Create a new virtual machine in KVM with minimal settings.
    **SPECS**
    * 4GB Memory
-   * 2GB Disk Space
+   * 8GB Disk Space
    * 1 Network Interface
 1. Boot up Machine with SLES 11.3 DVD
-1. Choose Expert Partitioning, and use the entire 2 GB disk for root
+1. Choose Expert Partitioning, and use the entire 8 GB disk for root
 1. Choose Software Selection, and disable all patterns except Base/Minimal Install
 1. Wait for the install to finish
 1. When it reboots, choose DHCP for network configuration
 1. In the user creation section, set root password as "vagrant".
-1. Create a new group called "vagrant".
-1. Create a new user called "vagrant" with password "vagrant"
 1. Finish Installation.
+1. Create a new group called "vagrant".
+1. Create a new user called "vagrant", in group "vagrant" with password "vagrant"
 1. Add vagrant to sudoers file
    ```
    # tail -1 /etc/sudoers
@@ -26,11 +26,13 @@
    PERSISTENT_DHCLIENT=1
    ```
 1. Remove udev network rule.
+   >```# rm -rf /etc/udev/rules.d/70-persistent-net.rules```
+   >
    > This will force the installation to recreate it on reboot.
 1. Add SSH to Firewall rules
-   > Change the /etc/sysconfig/SuSEfirewall2 file, and set the
-   > `FW_SERVICES_EXT_TCP` variable to "ssh".
-   > `FW_SERVICES_EXT_TCP="ssh"`
+   > Change the /etc/sysconfig/SuSEfirewall2 file
+   > Set the `FW_CONFIGURATIONS_EXT` variable to "sshd".
+   > `FW_CONFIGURATIONS_EXT="sshd"`
 1. Create .ssh directory for vagrant user
    ```
    # su - vagrant
@@ -44,3 +46,50 @@
           https://raw.githubusercontent.com/hashicorp/vagrant/master/keys/vagrant.pub
    # chmod 0600 .ssh/authorized_keys
    ```
+1. Power Off the VM.
+
+### Convert Image to Vagrant Libvirt image.
+1. On the hypervisor, create a staging area for the SLES 11 SP3 box.
+   ```
+   # mkdir -p /export/sles11sp3-staging/
+   # cd /export/sles11sp3-staging/
+   ```
+1. Convert the QEMU Image to qcow2 image called `box.img`
+   ```
+   # qemu-img convert -p -O qcow2 /export/vms/sles11sp3.qcow2 ./box.img
+       (100.00/100%)
+   ```
+1. Create `metadata.json` file.
+   ```
+   {
+        "provider": "libvirt",
+        "format": "qcow2",
+        "virtual_size": 8
+    }
+    ```
+   This indicates that the image is in the QCOW2 format; It's for the libvirt provider,
+   and the size of the image is 8 GB.
+1. Optional: Create a Vagrant file to provide some default configs.
+   ```
+   Vagrant.configure('2') do |config|
+        config.vm.synced_folder ".", "/vagrant", type: "rsync"
+        config.vm.provider :libvirt do |libvirt|
+                libvirt.driver = 'kvm'
+                libvirt.connect_via_ssh = false
+                libvirt.username = 'root'
+                libvirt.storage_pool_name = 'default'
+        end
+   end
+   ```
+1. Compress the 3 files into a tar.gz file.
+   ```
+   # tar czvf sles11-sp3.box metadata.json box.img Vagrantfile
+   metadata.json
+   box.img
+   Vagrantfile
+   ```
+1. Add the newly created vagrant box to your environment
+   ```
+   # vagrant box add --name sles11sp3 sles11-sp3.box
+   ```
+1. Done! You can now use the sles11sp3 box to bring up a Vagrant box running SLES 11 SP3.

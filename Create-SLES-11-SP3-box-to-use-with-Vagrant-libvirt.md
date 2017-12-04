@@ -10,6 +10,7 @@
 1. Wait for the install to finish
 1. When it reboots, choose DHCP for network configuration
 1. In the user creation section, set root password as "vagrant".
+1. Create a new group called "vagrant".
 1. Create a new user called "vagrant" with password "vagrant"
 1. Finish Installation.
 1. Add vagrant to sudoers file

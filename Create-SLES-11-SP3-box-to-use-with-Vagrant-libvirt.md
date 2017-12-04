@@ -1,8 +1,8 @@
 ### Create SLES 11 SP3 Virtual Machine Image
 1. Create a new virtual machine in KVM with minimal settings.
-   **SPECS**
+   ##### SPECS
    * 4GB Memory
-   * 8GB Disk Space
+   * 8GB Disk Space (Make sure to use the VirtIO driver)
    * 1 Network Interface
 1. Boot up Machine with SLES 11.3 DVD
 1. Choose Expert Partitioning, and use the entire 8 GB disk for root

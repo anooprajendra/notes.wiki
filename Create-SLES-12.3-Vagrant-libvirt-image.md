@@ -38,6 +38,11 @@
    >```# rm -rf /etc/udev/rules.d/70-persistent-net.rules```
    >
    > This will force the installation to recreate it on reboot.
+1. Remove the default Zypper repo, that points to the CD drive.
+   ```
+   # rm -rf /etc/zypp.repos.d/*.repo
+   ```
+   > When a CD is not mounted, Zypper will not fail
 1. Add SSH to Firewall rules
    > Change the /etc/sysconfig/SuSEfirewall2 file
    > Set the `FW_CONFIGURATIONS_EXT` variable to "sshd".

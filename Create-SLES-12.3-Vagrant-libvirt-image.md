@@ -14,10 +14,14 @@
 1. In the user creation section, set root password as "vagrant".
 1. Finish Installation.
 1. Create a new group called "vagrant".
-   ```# groupadd vagrant```
-1. Create a new user called "vagrant", in group "vagrant" with password "vagrant"
-   ```# useradd -m vagrant
-      # passwd vagrant```
+   ```
+   # groupadd vagrant
+   ```
+1. Create a new user called "vagrant", in group "vagrant" with password "vagrant".
+   ```
+   # useradd -m vagrant
+   # passwd vagrant
+   ```
 1. Add vagrant to sudoers file
    ```
    # cat /etc/sudoers.d/vagrant

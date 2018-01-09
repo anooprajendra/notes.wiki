@@ -33,6 +33,7 @@
    STARTMODE='auto'
    DHCLIENT_SET_DEFAULT_ROUTE='yes'
    PERSISTENT_DHCLIENT=1
+   DHCLIENT_SET_HOSTNAME='no'
    ```
 1. Remove udev network rule.
    >```# rm -rf /etc/udev/rules.d/70-persistent-net.rules```
@@ -107,3 +108,9 @@
    # vagrant box add --name sles12sp3 sles12-sp3.box
    ```
 1. Done! You can now use the sles12sp3 box to bring up a Vagrant box running SLES 12 SP3.
+
+### Maintenance
+When the box requires maintenance - such as modifying a file on the machine, or adding more configuration,
+the box must be booted into.
+
+On every boot, the system creates the `/etc/udev/rules.d/70-persistent-net.rules` file that must be removed.

@@ -7,7 +7,7 @@
 1. Boot up Machine with SLES 12.3 DVD
 1. Choose LVM based partitioning proposal
 1. Choose Expert Partitioning, and use the entire 8 GB disk for root.
-   1. Make sure to remove the `swap` partition.
+   > Make sure to remove the `swap` partition.
 1. Choose Software Selection, and disable all patterns except Base/Minimal Install
 1. Wait for the install to finish
 1. When it reboots, choose DHCP for network configuration

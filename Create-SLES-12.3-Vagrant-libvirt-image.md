@@ -31,9 +31,13 @@
    ```
    BOOTPROTO='dhcp'
    STARTMODE='auto'
-   DHCLIENT_SET_DEFAULT_ROUTE='yes'
    PERSISTENT_DHCLIENT=1
-   DHCLIENT_SET_HOSTNAME='no'
+   ```
+1. Unset `DHCLIENT_SET_HOSTNAME`, and `DHCLIENT_SET_DEFAULT_ROUTE` in `/etc/sysconfig/network/dhcp`
+   ```
+   # grep DHCLIENT_SET_ /etc/sysconfig/network/dhcp
+   DHCLIENT_SET_HOSTNAME="no"
+   DHCLIENT_SET_DEFAULT_ROUTE="no"
    ```
 1. Remove udev network rule.
    ```

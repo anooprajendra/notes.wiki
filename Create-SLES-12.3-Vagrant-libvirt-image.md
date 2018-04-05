@@ -1,4 +1,4 @@
-### Create SLES 11 SP3 Virtual Machine Image
+### Create SLES 12.3 Vagrant libvirt image
 1. Create a new virtual machine in KVM with minimal settings.
    #### Virtual Machine Specifications
    * 4GB Memory
